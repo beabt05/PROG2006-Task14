@@ -60,3 +60,29 @@ The Rust solution has the lowest runtime overhead. It uses efficient parsing wit
 Both Haskell solutions have higher overhead. They rely on String and read, which are slower and create extra allocations. They also use lazy linked lists, which are less cache efficient and keep unnecessary data in memory. The point free version adds extra overhead by rebuilding strings with init, last, and unwords.
 
 Overall, Rust is the most efficient, while both Haskell versions introduce additional runtime and memory costs due to their data structures and lazy evaluation.
+
+## How to run:
+
+#### Compile with max optimizations
+rustc -O easter_eggs.rs -o easter_eggs
+
+#### Run with your input file
+./easter_eggs < input.txt
+```
+
+**How it works:**
+
+The math is simple: `extra = max * N - sum`, because every child needs to be topped up to `max`, so the total eggs needed is `max × N`, and you already have `sum`, so the difference is what you buy.
+
+**Performance choices:**
+- Reads all of stdin in one syscall (`read_to_end`) instead of line-by-line
+- Splits on `\n` bytes directly — no UTF-8 validation, no allocations
+- Manual digit parsing instead of `str::parse` — avoids bounds checks and `Result` overhead
+- `BufWriter` on stdout for a fast single write at the end
+- No `HashMap` or name storage needed — names are ignored entirely since they're only used for uniqueness (guaranteed by the problem), and we only care about the numbers
+
+**Example input (`input.txt`):**
+```
+Alice Smith 5
+Bob Jones 12
+Clara Brown 8
