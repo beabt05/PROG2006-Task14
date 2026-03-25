@@ -34,3 +34,15 @@ for each line in stdin:
 extra = n * max_eggs - total
 print(extra)
 ```
+
+## Task D - Compare all solutions
+
+All three solutions solve the problem in a similar way, but they are written differently. The point-free Haskell version uses separate functions, while the other Haskell version puts everything in one block. The Rust version does everything in one chain.
+
+For parsing input, the point-free Haskell is the most flexible because it can handle names with many parts. The other Haskell version assumes there are only two name parts, and Rust ignores names completely and only keeps the numbers.
+
+All solutions are efficient and run in linear time.
+
+The point-free Haskell style is more “advanced” and harder to read, while the imperative Haskell is easier to understand. The Rust code is clean and safe, which is typical for Rust.
+
+The biggest difference is error handling. Both Haskell versions can crash if the input is wrong, while Rust checks for errors and handles them properly.
