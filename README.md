@@ -1,4 +1,4 @@
-# TASK 14: Finding the Chocolate Easter Eggs
+# TASK CC - Haskell
 
 ## TASK TEXT
 
@@ -14,23 +14,6 @@ How many eggs do you need to buy extra?
 The entry to the puzzle is a file with a name, followed by a surname, followed by a single integer per line indicating how many eggs that particular child has found. The name+surname are unique.
 The number is a base-10 integer, no larger than 255.
 
-## TASK AA - How i would solve this task
 
-To solve the task, read each input line and extract the number of eggs, ignoring the names. While reading, keep track of the total number of eggs, the number of children, and the maximum number of eggs found. After processing all input, compute the result using 'n * max_eggs - total', which gives the number of extra eggs needed. Finally, print the result.
+### The AI-agent i used for TASK CC was Claude.ai
 
-I would write something like this: 
-
-``` 
-total = 0
-max_eggs = 0
-n = 0
-
-for each line in stdin:
-    parse name, surname, eggs
-    total += eggs
-    max_eggs = max(max_eggs, eggs)
-    n += 1
-
-extra = n * max_eggs - total
-print(extra)
-```
