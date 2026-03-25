@@ -1,0 +1,4 @@
+# GHC build artifacts
+*.o
+*.hi
+easter
