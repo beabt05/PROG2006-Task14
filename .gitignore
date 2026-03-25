@@ -1,0 +1,24 @@
+# Compiled output
+*.o
+*.hi
+*.dyn_o
+*.dyn_hi
+
+# Executables
+easter
+
+# Cabal / Stack build artifacts
+dist/
+dist-newstyle/
+.stack-work/
+.cabal-sandbox/
+cabal.sandbox.config
+*.cabal.bak
+
+# GHCi history
+.ghci_history
+.hpc/
+
+# OS files
+.DS_Store
+Thumbs.db
