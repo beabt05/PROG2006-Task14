@@ -15,5 +15,5 @@ The entry to the puzzle is a file with a name, followed by a surname, followed b
 The number is a base-10 integer, no larger than 255.
 
 
-### The AI-agent i used for TASK B was Claude.ai
+### The AI-agent i used for TASK C was Claude.ai
 
