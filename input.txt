@@ -1,0 +1,10 @@
+Alice Smith 5
+Bob Jones 12
+Carol Brown 3
+David Wilson 12
+Emma Davis 7
+Liam Taylor 1
+Sofia Martinez 9
+Noah Anderson 12
+Olivia Thomas 4
+Ethan Jackson 6
