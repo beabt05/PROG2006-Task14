@@ -46,3 +46,17 @@ All solutions are efficient and run in linear time.
 The point-free Haskell style is more “advanced” and harder to read, while the imperative Haskell is easier to understand. The Rust code is clean and safe, which is typical for Rust.
 
 The biggest difference is error handling. Both Haskell versions can crash if the input is wrong, while Rust checks for errors and handles them properly.
+
+## TASK E - AI's evaluation (CLAUDE.AI)
+
+### Claude's verdict:
+
+main.rs is clearly the best on every practical performance axis. It wins on cache locality, allocation volume, integer parsing speed, SIMD vectorisation potential, and has zero runtime overhead. The two Haskell solutions are comparable to each other, but easter__1_.hs (point-free) is actually slightly worse than easter.hs despite looking more idiomatic — the unwords (init ws) call does unnecessary work and allocations for data that is immediately thrown away.
+
+### My findings:
+
+The Rust solution has the lowest runtime overhead. It uses efficient parsing with no extra allocations, stores data in a compact Vec<u32>, and runs without garbage collection. Its operations are cache friendly and compiled to fast machine code, though it reads the whole file into memory at once.
+
+Both Haskell solutions have higher overhead. They rely on String and read, which are slower and create extra allocations. They also use lazy linked lists, which are less cache efficient and keep unnecessary data in memory. The point free version adds extra overhead by rebuilding strings with init, last, and unwords.
+
+Overall, Rust is the most efficient, while both Haskell versions introduce additional runtime and memory costs due to their data structures and lazy evaluation.
